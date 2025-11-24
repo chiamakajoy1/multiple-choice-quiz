@@ -1,1 +1,152 @@
+              <!DOCTYPE html>
+<html lang="en">
 
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>mini_project</title>
+</head>
+
+<body>
+    <h1>MULTIPLE-CHOICE</h1>
+
+    <h2>
+        Questions
+    </h2>
+
+    <!-- container for the questions and options-->
+    <div id="question">
+        <h2 id="quiz">Let's begin</h2>
+        <ul id="option"> pick the correct answer</ul>
+
+
+        <button onclick="gonext()">NEXT</button>
+    </div>
+    </div>
+    <!--container for result and restarting the quiz-->
+    <div id="result" style="display:none;">
+        <h2>Your Score: <span id="score"></span></h2>
+        <button onclick="restartQuiz()">Restart Quiz</button>
+    </div>
+
+
+    <script>
+
+        // array that container the questions, option, and answer
+        const changeQuestion = [
+            {
+                quiz: "1.) what is the squareroot of 36?",
+                option: ["9", "8", "6", "3"],
+                answer: "6"
+            },
+            {
+                quiz: "2.) what is the squareroot of 16?",
+                option: ["9", "4", "6", "3"],
+                answer: "4"
+            },
+            {
+                quiz: "3.)what is the squareroot of 64?",
+                option: ["9", "8", "6", "3"],
+                answer: "8"
+            },
+            {
+                quiz: "4.)what is the squareroot of 81?",
+                option: ["9", "8", "6", "3"],
+                answer: "9"
+            }
+        ]
+        // identifiers used in the functions
+        let crquestion = 0; //use as an object for current question
+        let score = 0;
+        const nquiz = document.getElementById("quiz");
+        const noption = document.getElementById("option"); //used as an object for option
+        const nresult = document.getElementById("result"); //used in the finalresult function
+        
+        const nscore = document.getElementById("score");
+
+        // functon for getting and changing the question and option
+        function changequiz() {
+            let qz = changeQuestion[crquestion];
+            nquiz.textContent = qz.quiz; //shows the question in text
+            
+            noption.innerHTML = "";
+
+            for (let op = 0; op < qz.option.length; op++) {
+                let listOption = document.createElement("li")
+                listOption.innerHTML = '<input type="radio" name="option" value="' + qz.option[op] + '">' + qz.option[op]
+                noption.appendChild(listOption)
+            }
+        }
+        //function for picking an answer
+        function correctanswer() {
+            let options = document.getElementsByName("option");
+            for (let x = 0; x < options.length; x++) { //if a button is checked
+                if (options[x].checked) {
+                    return options[x].value; //return the value of the option(value)
+                }
+            }
+            //if nothing is selected
+            return null;
+        }
+        //what should happen when an option is picked or not and function for marking the correct answer
+        //gonext.addEventListener
+        function gonext() {
+            let answer = correctanswer();
+            if (!answer) {
+                alert("pick an answer");
+                return;
+            } //if no option is selected
+
+            //check answer
+            if (answer === changeQuestion[crquestion].answer) {
+                score = score + 1;
+            }
+
+            //move to next question
+            crquestion = crquestion + 1;
+
+
+            if (crquestion < changeQuestion.length) {
+                changequiz();
+            }// goes to the next question 
+            else {
+                finalResult();
+            }// if the quiz is done
+        }
+
+
+        // function for reviewing the final score
+        function finalResult() {
+            document.getElementById("question").style.display = "none"; // hide questions
+            nresult.style.display = "block"; // show result
+            nscore.textContent = score + " / " + changeQuestion.length;
+            pop();
+        }
+
+        function pop() {
+            if (score === changeQuestion.length) {
+                alert("Excellent! You got all questions correct!");
+            } else if (score >= 2) {
+                alert("Good job! You passed, but you can still improve.");
+            } else {
+                alert("Keep practicing! You can do better next time.");
+            }
+        }
+
+
+
+        // restart quiz
+        function restartQuiz() {
+            crquestion = 0;
+            score = 0;
+            document.getElementById("question").style.display = "block";
+            nresult.style.display = "none";
+            changequiz();
+        }
+
+        // load first question
+        changequiz();
+    </script>
+</body>
+
+</html>
